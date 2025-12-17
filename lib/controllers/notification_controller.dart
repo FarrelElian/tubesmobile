@@ -22,14 +22,19 @@ class NotificationController extends GetxController {
       sound: true,
     );
 
+    _firebaseMessaging.getToken().then((token) {
+      print("========================================");
+      print("FCM TOKEN: $token");
+      print("========================================");
+    });
+
     // 2. Setup Local Notification Channel (Agar muncul Heads-up & Custom Sound)
     const AndroidNotificationChannel channel = AndroidNotificationChannel(
-      'high_importance_channel', // id
-      'High Importance Notifications', // title
-      description: 'This channel is used for important notifications.',
-      importance: Importance.max,
+      'high_importance_channel_v2', // <--- UBAH JADI v2 (Ini Kuncinya!)
+      'High Importance Notifications V2', // UBAH JUDULNYA JUGA
+      description: 'Channel baru untuk notifikasi kopi.',
+      importance: Importance.max, // Pastikan Max agar muncul Pop-up
       playSound: true,
-      // Pastikan nama file sesuai dengan yang ada di res/raw tanpa ekstensi
       sound: RawResourceAndroidNotificationSound('notif_kopi'),
     );
 

@@ -1,4 +1,4 @@
-package com.kopisembilan.aplikasi_cafe
+package com.example.aplikasi_cafe
 
 import io.flutter.embedding.android.FlutterActivity
 
